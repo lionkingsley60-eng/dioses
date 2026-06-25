@@ -9,7 +9,15 @@ const PORT = process.env.PORT || 3000;
 
 app.use(cors());
 app.use(express.json());
-app.use(express.static(path.join(__dirname, 'public')));
+
+// ⭐ SMART STATIC FOLDER AUTO-DETECTION ⭐
+// Works whether index.html is inside public/ OR moved to the main root folder!
+const publicDir = path.join(__dirname, 'public');
+if (fs.existsSync(publicDir) && fs.existsSync(path.join(publicDir, 'index.html'))) {
+  app.use(express.static(publicDir));
+} else {
+  app.use(express.static(__dirname));
+}
 
 const dbDir = path.join(__dirname, 'db');
 if (!fs.existsSync(dbDir)) fs.mkdirSync(dbDir);

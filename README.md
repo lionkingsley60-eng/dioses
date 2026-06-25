@@ -1,36 +1,48 @@
-# Our Lady of Mercy Catholic Church - Software & Cloud Management System
+# Our Lady of Mercy Catholic Church - Portal & Management Software
 
-A production-grade, dual-mode Web Application and Desktop Software engineered for **Our Lady of Mercy Catholic Church** in Ghana under Parish Priest **Rev. Fr. Oscar**.
+A dignified, responsive Web Application and Desktop Software engineered for **Our Lady of Mercy Catholic Church** in Ghana under Parish Priest **Rev. Fr. Oscar**.
 
 ---
 
-## 🔥 Google Cloud Firebase Edition (New!)
+## 🚀 How to Upload & Deploy on Render.com (Super Easy!)
 
-This system is fully connected to your exact Google Firebase Cloud project:
-* **Project ID**: `church-project-d2af4`
-* **Auth Domain**: `church-project-d2af4.firebaseapp.com`
-* **Cloud Database**: Cloud Firestore (Real-time synchronization across desktop software and mobile web browsers!).
+All files (`index.html`, `manifest.json`, `sw.js`, `package.json`, `server.js`) are now placed **directly in the main root directory**. There are no folders to import!
+
+### Step 1: Upload to GitHub
+1. Create a new repository on GitHub.
+2. Click **Add file > Upload files**.
+3. Select and drag **all the files** from this folder directly into GitHub and click **Commit changes**.
+
+### Step 2: Host on Render.com (Free Static Site)
+Because the website connects directly to Google Cloud Firestore from the browser, you don't even need a Node.js server.
+1. Log into [dashboard.render.com](https://dashboard.render.com) and click **New + > Static Site**.
+2. Connect your GitHub repository.
+3. Fill in these exact settings:
+   * **Name**: `our-lady-of-mercy`
+   * **Branch**: `main` *(or `master`)*
+   * **Build Command**: *(Leave completely blank)*
+   * **Publish Directory**: **`.`** *(Type a single dot `.` or leave completely blank since `index.html` sits in the main root folder!)*
+4. Click **Create Static Site**. Your site will be live worldwide in 10 seconds!
+
+---
+
+## 🖥️ Standalone Desktop Software Launchers
+
+Parish office computers can also run this system natively offline:
+* **Windows Users**: Double-click **`OurLadyOfMercy_Software.bat`**
+* **Mac / Linux Users**: Run `python launch_software.py` or `./OurLadyOfMercy_Software.sh`
+* **PWA Install**: Click **"🖥️ Install Software"** inside Chrome or Edge to pin an app icon to your desktop taskbar!
 
 ---
 
 ## 🌟 Key Catholic Parish Features
 
 * **Parish Priest**: Rev. Fr. Oscar
-* **🇬🇭 Ghana Cedis Currency**: All financial ledgers, sales calculations, and stat summary cards now natively compute and format in **`GH₵`** (Ghana Cedis).
-* **🔒 Changeable Admin Login Password**:
-  * In the Admin Portal **"🔒 Password & Settings"** tab, you can customize the security password required to unlock internal church records.
-  * When updated, your password is saved directly to Cloud Firestore (`settings/main`), ensuring instant login security updates across all parish office computers!
-* **Parishioner Census & Registration**: Official census registration form where parishioners submit sacramental records (*Baptism, Communion, Confirmation, Matrimony*) and guild preferences. Synced live to Firestore with **1-click CSV download**.
-* **Daily, Monthly & Yearly Sales Tracker**: Real-time GH₵ revenue tracking for bookshop sales, devotional items, canteen income, and Mass offertories.
+* **🇬🇭 Ghana Cedis Currency**: All financial ledgers and revenue summaries natively format in **`GH₵`**.
+* **🔒 Password-Protected Record Deletion**:
+  * Deleting any transaction, member census record, or scheduled activity pops up a password authorization modal.
+  * Your starting confidential password is **`1234`** *(Customize inside Settings tab)*.
+* **Holy Mother Mary Patroness Showcase**: Serene gold-framed oil painting portrait featured on the home page.
 
 ---
-
-## 🚀 How to Deploy / Host
-
-Because the application connects directly to Cloud Firebase JS SDKs, `public/index.html` is 100% serverless! You can deploy the `public/` folder to:
-* **Firebase Hosting** (`firebase deploy`)
-* **Netlify / Vercel / GitHub Pages**
-* Or launch as desktop software via `OurLadyOfMercy_Software.bat` or `python launch_software.py`!
-
----
-*Built with excellence for Catholic Parish Administration & Divine Mercy in Ghana.*
+*Built with excellence for Catholic Parish Administration in Ghana.*
